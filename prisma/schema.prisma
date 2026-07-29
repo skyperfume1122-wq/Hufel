@@ -1,0 +1,338 @@
+// ============================================================
+// Hüfel - Luxury Hardware Brand Database Schema
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  super_admin
+  admin
+  manager
+  editor
+  translator
+  seo_manager
+  sales_manager
+  dealer_manager
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      UserRole @default(editor)
+  image     String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  activityLogs ActivityLog[]
+  notifications Notification[]
+  @@map("users")
+}
+
+model Brand {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  logo        String
+  description String   @db.Text
+  country     String
+  website     String?
+  isPartner   Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  products Product[]
+  @@map("brands")
+}
+
+model Category {
+  id            String     @id @default(cuid())
+  name          String
+  slug          String     @unique
+  nameFa        String
+  nameAr        String
+  nameZh        String
+  description   String     @db.Text
+  image         String
+  icon          String
+  parentId      String?    @map("parent_id")
+  parent        Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  subcategories Category[] @relation("CategoryHierarchy")
+  productCount  Int        @default(0)
+  featured      Boolean    @default(false)
+  order         Int        @default(0)
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  products Product[]
+  @@map("categories")
+}
+
+model Product {
+  id                      String   @id @default(cuid())
+  name                    String
+  slug                    String   @unique
+  sku                     String   @unique
+  barcode                 String?
+  brandId                 String   @map("brand_id")
+  brand                   Brand    @relation(fields: [brandId], references: [id])
+  categoryId              String   @map("category_id")
+  category                Category @relation(fields: [categoryId], references: [id])
+  description             String   @db.Text
+  specifications          String   @default("[]") @db.Text // JSON array of Specification
+  images                  String   @default("[]") @db.Text // JSON array
+  videoUrl                String?
+  model3dUrl              String?
+  pdfUrl                  String?
+  cadUrl                  String?
+  bimUrl                  String?
+  catalogUrl              String?
+  installationGuide       String?
+  installationVideo       String?
+  colors                  String   @default("[]") @db.Text // JSON array
+  materials               String   @default("[]") @db.Text // JSON array
+  dimensions              String   @default("{}") @db.Text // JSON object
+  weight                  Float?
+  finish                  String   @default("[]") @db.Text // JSON array
+  features                String   @default("[]") @db.Text // JSON array
+  tags                    String   @default("[]") @db.Text // JSON array
+  relatedProductIds       String   @default("[]") @db.Text // JSON array
+  complementaryProductIds String   @default("[]") @db.Text // JSON array
+  stock                   Int      @default(0)
+  isNew                   Boolean  @default(false) @map("is_new")
+  isFeatured              Boolean  @default(false) @map("is_featured")
+  isBestSeller            Boolean  @default(false) @map("is_best_seller")
+  rating                  Float    @default(0)
+  reviewCount             Int      @default(0)
+  metaTitle               String?
+  metaDescription         String?
+  createdAt               DateTime @default(now()) @map("created_at")
+  updatedAt               DateTime @updatedAt @map("updated_at")
+
+  @@index([brandId])
+  @@index([categoryId])
+  @@index([slug])
+  @@map("products")
+}
+
+model Banner {
+  id          String   @id @default(cuid())
+  title       String
+  subtitle    String?
+  description String?  @db.Text
+  image       String
+  videoUrl    String?
+  link        String?
+  ctaText     String?
+  type        String   @default("hero") // hero, slider, promotional, announcement, popup
+  priority    Int      @default(0)
+  active      Boolean  @default(true)
+  startDate   DateTime? @map("start_date")
+  endDate     DateTime? @map("end_date")
+  animation   String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("banners")
+}
+
+model Representative {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  province     String
+  city         String
+  address      String   @db.Text
+  lat          Float
+  lng          Float
+  phone        String
+  mobile       String
+  email        String
+  website      String?
+  workingHours String   @map("working_hours")
+  manager      String
+  image        String
+  logo         String
+  services     String   @default("[]") @db.Text // JSON array
+  brands       String   @default("[]") @db.Text // JSON array
+  products     String   @default("[]") @db.Text // JSON array
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("representatives")
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String   @db.Text
+  content     String   @db.Text
+  image       String
+  author      String
+  category    String
+  tags        String   @default("[]") @db.Text // JSON array
+  readingTime Int      @map("reading_time")
+  published   Boolean  @default(false)
+  featured    Boolean  @default(false)
+  metaTitle   String?
+  metaDescription String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("blog_posts")
+}
+
+model Project {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  description     String   @db.Text
+  location        String
+  architect       String
+  images          String   @default("[]") @db.Text // JSON array
+  videoUrl        String?
+  beforeAfterImages String @default("[]") @db.Text // JSON array of {before, after}
+  materials       String   @default("[]") @db.Text // JSON array
+  products        String   @default("[]") @db.Text // JSON array
+  category        String
+  year            Int
+  featured        Boolean  @default(false)
+  pdfUrl          String?
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("projects")
+}
+
+model FAQ {
+  id       String  @id @default(cuid())
+  question String
+  answer   String  @db.Text
+  category String
+  order    Int     @default(0)
+  active   Boolean @default(true)
+
+  @@map("faqs")
+}
+
+model FormSubmission {
+  id           String   @id @default(cuid())
+  type         String   // contact, dealer_request, bulk_order, partnership, career, consultation, sample_request, catalog_request
+  name         String
+  email        String
+  phone        String
+  company      String?
+  message      String   @db.Text
+  status       String   @default("new") // new, read, replied, closed
+  internalNote String?  @map("internal_note") @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("form_submissions")
+}
+
+model MediaItem {
+  id        String   @id @default(cuid())
+  name      String
+  url       String
+  type      String   // image, video, document, 3d_model, audio
+  mimeType  String   @map("mime_type")
+  size      Int
+  width     Int?
+  height    Int?
+  alt       String?
+  tags      String   @default("[]") @db.Text // JSON array
+  folder    String   @default("/")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("media_items")
+}
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String @db.Text
+  type  String @default("text") // text, image, color, number, boolean, json
+  group String @default("general")
+
+  @@map("settings")
+}
+
+model SEOData {
+  id             String  @id @default(cuid())
+  pageSlug       String  @unique @map("page_slug")
+  metaTitle      String  @map("meta_title")
+  metaDescription String @map("meta_description") @db.Text
+  canonical      String?
+  robots         String?
+  ogTitle        String? @map("og_title")
+  ogDescription  String? @map("og_description") @db.Text
+  ogImage        String? @map("og_image")
+  twitterCard    String? @map("twitter_card")
+  jsonLd         String? @map("json_ld") @db.Text
+
+  @@map("seo_data")
+}
+
+model Translation {
+  id      String @id @default(cuid())
+  key     String @unique
+  fa      String @db.Text
+  en      String @db.Text
+  ar      String @db.Text
+  zh      String @db.Text
+  section String @default("general")
+
+  @@map("translations")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  title     String
+  message   String   @db.Text
+  type      String   @default("info") // info, success, warning, error
+  read      Boolean  @default(false)
+  link      String?
+  userId    String?  @map("user_id")
+  user      User?    @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("notifications")
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  module    String
+  details   String   @db.Text
+  ip        String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("activity_logs")
+}
+
+model Permission {
+  id        String @id @default(cuid())
+  role      UserRole
+  module    String
+  canRead   Boolean @default(false)
+  canCreate Boolean @default(false)
+  canEdit   Boolean @default(false)
+  canDelete Boolean @default(false)
+
+  @@unique([role, module])
+  @@map("permissions")
+}

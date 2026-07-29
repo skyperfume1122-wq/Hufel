@@ -1,0 +1,582 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Hüfel - Luxury Hardware Brand Design System
+   ============================================================ */
+
+@theme {
+  /* Brand Colors */
+  --color-brand-50: #f8f6f3;
+  --color-brand-100: #efe9e0;
+  --color-brand-200: #ddd0be;
+  --color-brand-300: #c8b396;
+  --color-brand-400: #b89a76;
+  --color-brand-500: #ab8460;
+  --color-brand-600: #9e7355;
+  --color-brand-700: #835d49;
+  --color-brand-800: #6b4d41;
+  --color-brand-900: #58413a;
+  --color-brand-950: #2f201c;
+
+  /* Luxury Primary */
+  --color-luxury-50: #f7f7f7;
+  --color-luxury-100: #e3e3e3;
+  --color-luxury-200: #c8c8c8;
+  --color-luxury-300: #a4a4a4;
+  --color-luxury-400: #818181;
+  --color-luxury-500: #666666;
+  --color-luxury-600: #515151;
+  --color-luxury-700: #434343;
+  --color-luxury-800: #383838;
+  --color-luxury-900: #1a1a1a;
+  --color-luxury-950: #0d0d0d;
+
+  /* Warm Gold Accent */
+  --color-gold-50: #fdf8ed;
+  --color-gold-100: #f9efcc;
+  --color-gold-200: #f3dc95;
+  --color-gold-300: #ecc55c;
+  --color-gold-400: #e6ae32;
+  --color-gold-500: #d49525;
+  --color-gold-600: #b7771e;
+  --color-gold-700: #93591c;
+  --color-gold-800: #7a4720;
+  --color-gold-900: #683c1f;
+
+  /* Wood Texture Colors */
+  --color-wood-50: #faf6f0;
+  --color-wood-100: #f2e8d4;
+  --color-wood-200: #e4cfa8;
+  --color-wood-300: #d4b17a;
+  --color-wood-400: #c79757;
+  --color-wood-500: #bc8142;
+  --color-wood-600: #ae6c37;
+  --color-wood-700: #915530;
+  --color-wood-800: #76452d;
+  --color-wood-900: #603a27;
+
+  /* Natural / Organic */
+  --color-natural-50: #f6f7f4;
+  --color-natural-100: #e3e6dd;
+  --color-natural-200: #c8cebc;
+  --color-natural-300: #a5b094;
+  --color-natural-400: #859374;
+  --color-natural-500: #68765b;
+  --color-natural-600: #525d47;
+  --color-natural-700: #414a3a;
+  --color-natural-800: #363d31;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-fa: 'Vazirmatn', 'IRANSans', sans-serif;
+
+  /* Spacing */
+  --spacing-section: 8rem;
+  --spacing-section-sm: 4rem;
+
+  /* Shadows */
+  --shadow-luxury: 0 4px 60px rgba(0, 0, 0, 0.08);
+  --shadow-luxury-lg: 0 8px 80px rgba(0, 0, 0, 0.12);
+  --shadow-luxury-xl: 0 20px 120px rgba(0, 0, 0, 0.16);
+  --shadow-button: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 2px 40px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 60px rgba(0, 0, 0, 0.12);
+
+  /* Animation */
+  --ease-luxury: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 600ms;
+  --duration-luxury: 1000ms;
+}
+
+/* ============================================================
+   Global Styles
+   ============================================================ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-luxury-300) transparent;
+  }
+
+  body {
+    background-color: var(--color-luxury-50);
+    color: var(--color-luxury-900);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-300);
+    color: white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-luxury-300);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-luxury-500);
+  }
+}
+
+@layer components {
+  /* Luxury Glass Effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Section Container */
+  .section-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .section-container {
+      padding: 0 1rem;
+    }
+  }
+
+  /* Section Spacing */
+  .section-padding {
+    padding-top: var(--spacing-section);
+    padding-bottom: var(--spacing-section);
+  }
+
+  .section-padding-sm {
+    padding-top: var(--spacing-section-sm);
+    padding-bottom: var(--spacing-section-sm);
+  }
+
+  /* Luxury Button */
+  .btn-luxury {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    background-color: var(--color-luxury-900);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-luxury);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.6s var(--ease-luxury);
+  }
+
+  .btn-luxury:hover::before {
+    left: 100%;
+  }
+
+  .btn-luxury:hover {
+    background-color: var(--color-brand-700);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-button);
+  }
+
+  .btn-luxury:active {
+    transform: translateY(0);
+  }
+
+  .btn-luxury-outline {
+    background: transparent;
+    border: 1px solid var(--color-luxury-900);
+    color: var(--color-luxury-900);
+  }
+
+  .btn-luxury-outline:hover {
+    background: var(--color-luxury-900);
+    color: white;
+  }
+
+  .btn-luxury-light {
+    background: white;
+    color: var(--color-luxury-900);
+  }
+
+  .btn-luxury-light:hover {
+    background: var(--color-luxury-100);
+  }
+
+  /* Luxury Card */
+  .card-luxury {
+    background: white;
+    border: 1px solid var(--color-luxury-100);
+    border-radius: 0;
+    overflow: hidden;
+    transition: all var(--duration-slow) var(--ease-luxury);
+  }
+
+  .card-luxury:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+  }
+
+  /* Section Title */
+  .section-title {
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--color-luxury-900);
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-luxury-500);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+  }
+
+  /* Luxury Divider */
+  .divider-luxury {
+    width: 60px;
+    height: 1px;
+    background: var(--color-brand-400);
+    margin: 1.5rem 0;
+  }
+
+  .divider-luxury-center {
+    margin: 1.5rem auto;
+  }
+
+  /* Text Styles */
+  .text-luxury {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-luxury-600);
+  }
+
+  /* Number Stat */
+  .stat-number {
+    font-size: 4rem;
+    font-weight: 200;
+    letter-spacing: -0.03em;
+    color: var(--color-luxury-900);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-luxury-500);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* Image Reveal */
+  .image-reveal {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-reveal img,
+  .image-reveal video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-luxury) var(--ease-luxury);
+  }
+
+  .image-reveal:hover img,
+  .image-reveal:hover video {
+    transform: scale(1.05);
+  }
+
+  .image-reveal::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-luxury-900);
+    transform: translateY(100%);
+    transition: transform var(--duration-luxury) var(--ease-luxury);
+  }
+
+  .image-reveal.revealed::after {
+    transform: translateY(0);
+  }
+
+  /* Marquee */
+  .marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .marquee-content {
+    display: inline-flex;
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* RTL Support */
+  [dir="rtl"] .marquee-content {
+    animation-direction: reverse;
+  }
+
+  /* Loading Skeleton */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-luxury-100) 25%,
+      var(--color-luxury-50) 50%,
+      var(--color-luxury-100) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton 1.5s ease-in-out infinite;
+  }
+
+  @keyframes skeleton {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Page Transition Overlay */
+  .page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--color-luxury-900);
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+
+  /* Ripple Effect */
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    width: 100px;
+    height: 100px;
+    margin-top: -50px;
+    margin-left: -50px;
+    top: 50%;
+    left: 50%;
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  .ripple:active::after {
+    animation: ripple 0.6s ease-out;
+  }
+
+  @keyframes ripple {
+    to {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+}
+
+/* ============================================================
+   Custom Animations
+   ============================================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(171, 132, 96, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(171, 132, 96, 0.6); }
+}
+
+@keyframes textReveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes widthGrow {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* ============================================================
+   Swiper Custom Styles
+   ============================================================ */
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--color-luxury-900) !important;
+  background: rgba(255, 255, 255, 0.9);
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: all var(--duration-normal) var(--ease-luxury);
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: white;
+  box-shadow: var(--shadow-button);
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 1rem !important;
+  font-weight: 700;
+}
+
+.swiper-pagination-bullet {
+  background: var(--color-luxury-300) !important;
+  opacity: 0.5 !important;
+  transition: all var(--duration-normal) var(--ease-luxury);
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--color-brand-500) !important;
+  opacity: 1 !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}
+
+/* ============================================================
+   360 Viewer Styles
+   ============================================================ */
+
+.product-360-viewer {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.product-360-viewer:active {
+  cursor: grabbing;
+}
+
+/* ============================================================
+   Luxury Cursor
+   ============================================================ */
+
+.luxury-cursor {
+  width: 8px;
+  height: 8px;
+  background: var(--color-brand-500);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: difference;
+}
+
+.luxury-cursor-follower {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-brand-400);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transition: width 0.3s, height 0.3s, border-color 0.3s, transform 0.15s;
+  mix-blend-mode: difference;
+}
+
+/* ============================================================
+   Print Styles
+   ============================================================ */
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+}

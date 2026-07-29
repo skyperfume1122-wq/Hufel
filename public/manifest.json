@@ -1,0 +1,17 @@
+{
+  "name": "Hüfel - Luxury Hardware & Architecture",
+  "short_name": "Hüfel",
+  "description": "Premium hardware solutions for the world's finest interiors.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#1a1a1a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
